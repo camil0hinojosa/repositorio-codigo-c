@@ -1,0 +1,124 @@
+
+
+ VectorEnteros * vector =  (VectorEnteros * )malloc(sizeof(VectorEnteros)*1);
+  vector->longitud = 4;
+
+  * vector , esta apuntando a toda la estructura de VectoresEnteros, en si es un apuntador, que apunta al inicio ,
+
+  
+
+-----------------------------------------
+  VectorEnteros * vector 
+
+  *------------------
+  |                  |
+  |  0X57            |
+  --------------------
+
+  //ESTE Apuntador apunta a todo el bloque de aqui abajo
+
+ 0x57
+  *-----------------
+  |                |     int * Inicio
+  |                |     lo mejor es inicializarlo en NULL 
+  |      0x10      |
+  |                |
+  *-----------------
+  |                |
+  |                |     int Longitud  (el tama;o del vector )
+  |       4        |
+  |                |
+  ------------------
+
+  este es el tipo de dato abstracto, lo unico que podemos ahcer es un juego de apuntadores  
+  un atributo que va apuntar al atributo del contenido real
+  osea colorcar un capo de abtraccion ala capa real, osea otro nivel
+
+
+  //Este apunta al vector 
+
+0X10     0XA8       0XAF      0XAF+ 8 BYTES
+*---------*----------*----------*----------*
+|         |          |          |          |
+|    7    |     4    |    5     |    2     |
+|         |          |          |          |
+|         |          |          |          |
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ---------------------------------------------------------
+
+typedef struct {
+  int * inicio;
+  int longitud;
+}VectorEnteros;
+
+esto es para decir voy a definir un nuevo tipo de dato
+
+el tipo de dato nuevo va ser el vector.
+
+
+
+  .................................................
+
+  revisar que son atributos
+
+  buscar que es ->
+
+
+  //////
+
+
+  ejemplo representativo:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    // 1. El Dato (La casa)
+    char letra = 'A'; 
+
+    // 2. El Puntero (El mapa a la casa)
+    char * p1 = &letra; 
+
+    // 3. El Puntero Doble (El mapa que te dice dónde está el otro mapa)
+    char ** p2 = &p1; 
+
+    printf("--- ANALIZANDO NIVELES ---\n");
+    
+    // Nivel 0: El valor real
+    printf("letra     : %c  (Valor directo)\n", letra);
+    
+    // Nivel 1: Direcciones y Primer Salto
+    printf("&letra    : %p  (Donde vive la letra)\n", (void*)&letra);
+    printf("p1        : %p  (Lo que guarda p1 es la direccion de letra)\n", (void*)p1);
+    printf("*p1       : %c  (Salto 1: Ve a p1 y traeme lo que hay en esa direccion)\n", *p1);
+
+    // Nivel 2: El Doble Salto
+    printf("&p1       : %p  (Donde vive el puntero p1)\n", (void*)&p1);
+    printf("p2        : %p  (Lo que guarda p2 es la direccion de p1)\n", (void*)p2);
+    printf("*p2       : %p  (Salto 1: Ve a p2 y traeme el mapa que hay dentro)\n", (void*)*p2);
+    printf("**p2      : %c  (Salto 2: Ve a p2, toma ese mapa, y ve a la casa final)\n", **p2);
+
+    return 0;
+}
+
+
+// parcial
+arreglos o vectores de VectorEnteros
+
+tipo astracto de dato entero abtracto de dato
+
+matrices de enteros
